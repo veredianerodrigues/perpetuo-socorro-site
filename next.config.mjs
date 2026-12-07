@@ -21,6 +21,12 @@ const nextConfig = {
     // desenvolvimento (o Sanity checa se existe antes de usar). O Next faz o webpack
     // tratar export ausente como erro; aqui vira aviso. O Turbopack já não reclama.
     config.module.strictExportPresence = false
+    // Pacotes ESM puros (como o sanity) são `javascript/esm`, que é estrito por padrão.
+    const parser = config.module.parser ?? {}
+    for (const type of ['javascript', 'javascript/auto', 'javascript/esm']) {
+      parser[type] = { ...parser[type], exportsPresence: 'warn' }
+    }
+    config.module.parser = parser
     return config
   },
 }
