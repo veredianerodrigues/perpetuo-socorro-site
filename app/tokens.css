@@ -1,0 +1,37 @@
+/* Paróquia Perpétuo Socorro — espelho de docs/design-system/tokens.json.
+   A fonte da verdade é o tokens.json: ao mudar um valor lá, atualize aqui. */
+:root {
+  /* Cores */
+  --azul-900: #0f1a38;
+  --azul-700: #1b2a52;
+  --azul-500: #2c4177;
+  --azul-100: #e6eaf3;
+  --ouro-700: #7a5b16;
+  --ouro-500: #d4af5a;
+  --ouro-300: #e8c873;
+  --creme-50: #faf6ec;
+  --branco: #ffffff;
+  --tinta: #1a1f2e;
+  --texto-suave: #5a5f6e;
+  --borda: #e3dccb;
+  --primaria: var(--azul-700);
+  --destaque: var(--ouro-500);
+  --foco: var(--azul-700);
+
+  /* Espaçamento */
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 16px;
+  --espaco-4: 24px;
+  --espaco-5: 40px;
+  --espaco-6: 64px;
+
+  /* Raios */
+  --raio-sm: 4px;
+  --raio-md: 8px;
+  --raio-lg: 16px;
+  --raio-arco: 999px;
+
+  /* Sombra */
+  --sombra-cartao: 0 1px 2px rgba(15, 26, 56, 0.08), 0 4px 12px rgba(15, 26, 56, 0.06);
+}

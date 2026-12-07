@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Fontes: as variáveis --font-cinzel e --font-source-sans vêm do next/font (layout.tsx). */
+@theme {
+  --font-display: var(--font-cinzel), "Trajan Pro", Georgia, serif;
+  --font-sans: var(--font-source-sans), "Segoe UI", system-ui, sans-serif;
+}
+
+/* Tokens do design system como utilitários Tailwind:
+   bg-azul-700, text-ouro-700, p-espaco-3, gap-espaco-4, rounded-raio-md, shadow-cartao… */
+@theme inline {
+  --color-azul-900: var(--azul-900);
+  --color-azul-700: var(--azul-700);
+  --color-azul-500: var(--azul-500);
+  --color-azul-100: var(--azul-100);
+  --color-ouro-700: var(--ouro-700);
+  --color-ouro-500: var(--ouro-500);
+  --color-ouro-300: var(--ouro-300);
+  --color-creme-50: var(--creme-50);
+  --color-branco: var(--branco);
+  --color-tinta: var(--tinta);
+  --color-texto-suave: var(--texto-suave);
+  --color-borda: var(--borda);
+  --color-primaria: var(--primaria);
+  --color-destaque: var(--destaque);
+  --color-foco: var(--foco);
+
+  --spacing-espaco-1: var(--espaco-1);
+  --spacing-espaco-2: var(--espaco-2);
+  --spacing-espaco-3: var(--espaco-3);
+  --spacing-espaco-4: var(--espaco-4);
+  --spacing-espaco-5: var(--espaco-5);
+  --spacing-espaco-6: var(--espaco-6);
+
+  --radius-raio-sm: var(--raio-sm);
+  --radius-raio-md: var(--raio-md);
+  --radius-raio-lg: var(--raio-lg);
+  --radius-raio-arco: var(--raio-arco);
+
+  --shadow-cartao: var(--sombra-cartao);
+}
+
+/* Estilos de texto do design system: class="tipo-titulo-1", "tipo-sobretitulo"… */
+@utility tipo-display {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 56px;
+  font-weight: 600;
+}
+@utility tipo-titulo-1 {
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 600;
+}
+@utility tipo-titulo-2 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 34px;
+  font-weight: 500;
+}
+@utility tipo-titulo-3 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+@utility tipo-corpo {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 26px;
+  font-weight: 400;
+}
+@utility tipo-pequeno {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+@utility tipo-sobretitulo {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+@utility tipo-botao {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+@layer base {
+  body {
+    background: var(--creme-50);
+    color: var(--tinta);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 26px;
+  }
+
+  /* Anel de foco: azul em fundo claro. Em fundo azul, use a classe focus-visible:outline-ouro-300. */
+  :focus-visible {
+    outline: 2px solid var(--foco);
+    outline-offset: 2px;
+  }
+}
