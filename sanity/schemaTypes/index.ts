@@ -1,4 +1,15 @@
-import type { SchemaTypeDefinition } from 'sanity'
+import { instagramPost } from './instagram-post'
+import { siteSettings } from './site-settings'
+import { slide } from './slide'
+import { syncStatus } from './sync-status'
 
-// Os tipos siteSettings, slide, instagramPost e syncStatus entram na Etapa 2.
-export const schemaTypes: SchemaTypeDefinition[] = []
+export const schemaTypes = [siteSettings, slide, instagramPost, syncStatus]
+
+// Documentos com _id fixo (um só de cada).
+export const SINGLETON_TYPES = ['siteSettings', 'syncStatus'] as const
+
+// Tipos que a equipe não cria pelo Studio: singletons e os posts gravados pelo sync.
+export const NOT_CREATABLE_TYPES: string[] = [...SINGLETON_TYPES, 'instagramPost']
+
+// Tipos gravados só pelo sync: nenhuma ação de edição no Studio.
+export const SYNC_ONLY_TYPES: string[] = ['instagramPost', 'syncStatus']
