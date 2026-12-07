@@ -25,11 +25,7 @@ export const structure: StructureResolver = (S) =>
         .title('Banners')
         .id('slides')
         .icon(ImagesIcon)
-        .child(
-          S.documentTypeList('slide')
-            .title('Banners')
-            .defaultOrdering([{ field: 'order', direction: 'asc' }]),
-        ),
+        .child(S.document().schemaType('banners').documentId('banners').title('Banners')),
 
       S.divider(),
 

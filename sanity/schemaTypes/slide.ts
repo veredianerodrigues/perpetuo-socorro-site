@@ -1,4 +1,4 @@
-import { ImagesIcon } from '@sanity/icons/Images'
+import { ImageIcon } from '@sanity/icons/Image'
 import { defineField, defineType } from 'sanity'
 
 import { parseImageRef } from '../lib/asset-ref'
@@ -6,28 +6,27 @@ import { parseImageRef } from '../lib/asset-ref'
 const MIN_BANNER_WIDTH = 1600
 const ACCEPTED_FORMATS = ['webp', 'png', 'jpg']
 
+// Um banner do slider. Fica dentro da lista do documento "Banners" (banners.ts):
+// a ordem no site é a ordem da lista, alterada arrastando os itens no Studio.
 export const slide = defineType({
   name: 'slide',
   title: 'Banner',
-  type: 'document',
-  icon: ImagesIcon,
+  type: 'object',
+  icon: ImageIcon,
   fields: [
     defineField({
       name: 'image',
       title: 'Imagem',
       type: 'image',
       description:
-        'PNG ou JPG de até 15 MB, com pelo menos 1600 px de largura. A imagem é convertida para WebP antes de subir.',
+        'PNG ou JPG de até 15 MB, de preferência com 2400 × 1000 px. A imagem é convertida para WebP antes de subir.',
       // Sem `accept`: o arquivo que sobe já é WebP e seria recusado por um accept de PNG/JPG.
       options: { hotspot: true },
-      // A entrada (PNG/JPG, 15 MB) é checada na fonte "Enviar imagem", antes da conversão.
-      // Aqui se valida o asset que já está no Sanity, que chega em WebP.
       validation: (rule) => [
         rule.required().error('Escolha uma imagem.'),
         rule.custom((value) => {
           const info = parseImageRef(value?.asset?._ref)
-          if (!info) return true
-          if (!ACCEPTED_FORMATS.includes(info.format)) {
+          if (info && !ACCEPTED_FORMATS.includes(info.format)) {
             return `Formato ${info.format.toUpperCase()} não é aceito. Envie PNG ou JPG.`
           }
           return true
@@ -45,25 +44,17 @@ export const slide = defineType({
     }),
     defineField({
       name: 'alt',
-      title: 'Descrição da imagem',
+      title: 'Descrição da imagem (opcional)',
       type: 'string',
       description:
-        'Descreva o que o banner mostra e o texto escrito nele. É lido por quem usa leitor de tela.',
-      validation: (rule) => rule.required().error('Descreva a imagem.'),
+        'Recomendado: descreva o que o banner mostra e o texto escrito nele. É lido por quem usa leitor de tela.',
     }),
     defineField({
       name: 'link',
+      title: 'Link (opcional)',
       type: 'url',
-      description: 'Opcional. Para onde o banner leva ao ser clicado.',
+      description: 'Para onde o banner leva ao ser clicado.',
       validation: (rule) => rule.uri({ scheme: ['http', 'https'], allowRelative: true }),
-    }),
-    defineField({
-      name: 'order',
-      title: 'Ordem',
-      type: 'number',
-      description: 'Os banners aparecem do menor para o maior número.',
-      initialValue: 10,
-      validation: (rule) => rule.integer().min(0),
     }),
     defineField({
       name: 'active',
@@ -74,18 +65,18 @@ export const slide = defineType({
     }),
     defineField({
       name: 'startDate',
-      title: 'Início',
+      title: 'Início (opcional)',
       type: 'datetime',
-      description: 'Opcional. O banner só aparece a partir desta data.',
+      description: 'O banner só aparece a partir desta data.',
     }),
     defineField({
       name: 'endDate',
-      title: 'Fim',
+      title: 'Fim (opcional)',
       type: 'datetime',
-      description: 'Opcional. O banner sai do ar nesta data.',
+      description: 'O banner sai do ar nesta data.',
       validation: (rule) =>
         rule.custom((endDate, context) => {
-          const startDate = context.document?.startDate as string | undefined
+          const startDate = (context.parent as { startDate?: string } | undefined)?.startDate
           if (startDate && endDate && new Date(endDate) <= new Date(startDate)) {
             return 'O fim precisa ser depois do início.'
           }
@@ -93,27 +84,28 @@ export const slide = defineType({
         }),
     }),
   ],
-  orderings: [
-    {
-      title: 'Ordem no site',
-      name: 'orderAsc',
-      by: [{ field: 'order', direction: 'asc' }],
-    },
-  ],
   preview: {
     select: {
-      title: 'alt',
+      alt: 'alt',
       media: 'image',
       active: 'active',
-      order: 'order',
+      startDate: 'startDate',
       endDate: 'endDate',
+      filename: 'image.asset.originalFilename',
     },
-    prepare({ title, media, active, order, endDate }) {
-      const ended = endDate && new Date(endDate) < new Date()
-      const status = active === false ? 'Desativado' : ended ? 'Encerrado' : 'Ativo'
+    prepare({ alt, media, active, startDate, endDate, filename }) {
+      const now = new Date()
+      const status =
+        active === false
+          ? 'Desativado'
+          : endDate && new Date(endDate) <= now
+            ? 'Encerrado'
+            : startDate && new Date(startDate) > now
+              ? 'Agendado'
+              : 'No ar'
       return {
-        title: title || 'Banner sem descrição',
-        subtitle: `${order ?? '-'} · ${status}`,
+        title: alt || filename || 'Banner sem descrição',
+        subtitle: status,
         media,
       }
     },

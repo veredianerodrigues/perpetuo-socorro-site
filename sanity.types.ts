@@ -74,11 +74,7 @@ export type SanityImageHotspot = {
 };
 
 export type Slide = {
-  _id: string;
   _type: "slide";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
   image: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -86,12 +82,24 @@ export type Slide = {
     crop?: SanityImageCrop;
     _type: "image";
   };
-  alt: string;
+  alt?: string;
   link?: string;
-  order?: number;
   active?: boolean;
   startDate?: string;
   endDate?: string;
+};
+
+export type Banners = {
+  _id: string;
+  _type: "banners";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  slides?: Array<
+    {
+      _key: string;
+    } & Slide
+  >;
 };
 
 export type SiteSettings = {
@@ -267,6 +275,7 @@ export type AllSanitySchemaTypes =
   | SanityImageCrop
   | SanityImageHotspot
   | Slide
+  | Banners
   | SiteSettings
   | SanityReleaseMetadata
   | SystemRelease
@@ -279,3 +288,80 @@ export type AllSanitySchemaTypes =
   | SanityImageAsset
   | Geopoint
   | Slug;
+
+// Source: sanity/lib/queries.ts
+// Variable: SETTINGS_QUERY
+// Query: *[_id == "siteSettings"][0]{    title,    description,    logo{ asset, alt },    links[]{ _key, label, url },    instagramHandle  }
+export type SETTINGS_QUERY_RESULT =
+  | {
+      title: null;
+      description: null;
+      logo: null;
+      links: null;
+      instagramHandle: null;
+    }
+  | {
+      title: string | null;
+      description: string | null;
+      logo: null;
+      links: null;
+      instagramHandle: null;
+    }
+  | {
+      title: string;
+      description: string | null;
+      logo: {
+        asset: SanityImageAssetReference | null;
+        alt: string;
+      } | null;
+      links: Array<{
+        _key: string;
+        label: string;
+        url: string;
+      }> | null;
+      instagramHandle: string | null;
+    }
+  | null;
+
+// Source: sanity/lib/queries.ts
+// Variable: ACTIVE_SLIDES_QUERY
+// Query: *[_id == "banners"][0].slides[    active != false    && defined(image.asset)    && (!defined(startDate) || startDate <= now())    && (!defined(endDate) || endDate > now())  ]{    _key,    alt,    link,    image{      asset,      crop,      hotspot,      "lqip": asset->metadata.lqip    }  }
+export type ACTIVE_SLIDES_QUERY_RESULT = Array<{
+  _key: string;
+  alt: string | null;
+  link: string | null;
+  image: {
+    asset: SanityImageAssetReference | null;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+    lqip: string | null;
+  };
+}> | null;
+
+// Source: sanity/lib/queries.ts
+// Variable: INSTAGRAM_POSTS_QUERY
+// Query: *[_type == "instagramPost" && defined(image.asset)] | order(timestamp desc)[0...12]{    _id,    caption,    mediaType,    permalink,    timestamp,    image{      asset,      "lqip": asset->metadata.lqip    }  }
+export type INSTAGRAM_POSTS_QUERY_RESULT = Array<{
+  _id: string;
+  caption: string | null;
+  mediaType: "CAROUSEL_ALBUM" | "IMAGE" | "VIDEO" | null;
+  permalink: string | null;
+  timestamp: string | null;
+  image: {
+    asset: SanityImageAssetReference;
+    lqip: string | null;
+  };
+}>;
+
+// Query TypeMap
+declare global {
+  interface SanityQueries {
+    '\n  *[_id == "siteSettings"][0]{\n    title,\n    description,\n    logo{ asset, alt },\n    links[]{ _key, label, url },\n    instagramHandle\n  }\n': SETTINGS_QUERY_RESULT;
+    '\n  *[_id == "banners"][0].slides[\n    active != false\n    && defined(image.asset)\n    && (!defined(startDate) || startDate <= now())\n    && (!defined(endDate) || endDate > now())\n  ]{\n    _key,\n    alt,\n    link,\n    image{\n      asset,\n      crop,\n      hotspot,\n      "lqip": asset->metadata.lqip\n    }\n  }\n': ACTIVE_SLIDES_QUERY_RESULT;
+    '\n  *[_type == "instagramPost" && defined(image.asset)] | order(timestamp desc)[0...12]{\n    _id,\n    caption,\n    mediaType,\n    permalink,\n    timestamp,\n    image{\n      asset,\n      "lqip": asset->metadata.lqip\n    }\n  }\n': INSTAGRAM_POSTS_QUERY_RESULT;
+  }
+}
+// Lets @sanity/client releases that predate the global registry read it too
+declare module "@sanity/client" {
+  interface SanityQueries extends globalThis.SanityQueries {}
+}
