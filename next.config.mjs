@@ -1,0 +1,21 @@
+// Configuração em JavaScript (não .ts) de propósito: o servidor de build da Hostinger
+// tem glibc antiga para o SWC nativo do Next 16, que cai para o SWC em WASM. Nesse modo
+// o Next não consegue transpilar um next.config.ts. Pelo mesmo motivo o build usa
+// webpack (`next build --webpack`), porque o Turbopack só roda com o binário nativo.
+// O Tailwind é processado pelo PostCSS (postcss.config.mjs), que vale para os dois.
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  // `output: 'standalone'` fica desligado: o app type `next` da Hostinger roda `next start`.
+  cacheComponents: true,
+  partialPrefetching: true,
+  images: {
+    // Imagens do Sanity (banners e posts do Instagram gravados pelo sync).
+    // `search` omitido de propósito: as URLs do Sanity usam query string (?w=, ?fit=...).
+    remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io' }],
+    // Cada tamanho sai do Sanity uma vez e fica 30 dias em cache na Hostinger.
+    minimumCacheTTL: 60 * 60 * 24 * 30,
+  },
+}
+
+export default nextConfig
