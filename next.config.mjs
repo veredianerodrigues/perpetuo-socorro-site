@@ -16,6 +16,13 @@ const nextConfig = {
     // Cada tamanho sai do Sanity uma vez e fica 30 dias em cache na Hostinger.
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
+  webpack(config) {
+    // O Sanity Studio lê `React.captureOwnerStack`, que o React só exporta em
+    // desenvolvimento (o Sanity checa se existe antes de usar). O Next faz o webpack
+    // tratar export ausente como erro; aqui vira aviso. O Turbopack já não reclama.
+    config.module.strictExportPresence = false
+    return config
+  },
 }
 
 export default nextConfig
