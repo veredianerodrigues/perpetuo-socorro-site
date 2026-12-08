@@ -2,6 +2,7 @@ import { revalidateTag } from 'next/cache'
 import type { NextRequest } from 'next/server'
 import { parseBody } from 'next-sanity/webhook'
 
+import { purgeHostingerCdn } from '@/lib/hostinger-cdn'
 import { CACHE_TAGS } from '@/sanity/lib/fetch'
 
 // Webhook do Sanity: ao publicar banners ou configurações, revalida a parte da página
@@ -35,8 +36,17 @@ export async function POST(request: NextRequest) {
       return Response.json({ ok: false, error: `Tipo não tratado: ${body?._type}` }, { status: 400 })
     }
 
-    revalidateTag(tag, 'max')
-    return Response.json({ ok: true, revalidated: tag })
+    // `expire: 0` (e não 'max'): a próxima visita já recebe a página nova. Assim, quando o
+    // CDN da Hostinger, recém-limpo, buscar a página de novo, ele guarda a versão atualizada.
+    revalidateTag(tag, { expire: 0 })
+    const cdn = await purgeHostingerCdn()
+
+    // Falha na limpeza do CDN devolve 502 para o Sanity tentar o webhook de novo.
+    if ('error' in cdn) {
+      console.error('[revalidate] falha ao limpar o CDN da Hostinger:', cdn.error)
+      return Response.json({ ok: false, revalidated: tag, cdn }, { status: 502 })
+    }
+    return Response.json({ ok: true, revalidated: tag, cdn })
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error)
     return Response.json({ ok: false, error: message }, { status: 500 })

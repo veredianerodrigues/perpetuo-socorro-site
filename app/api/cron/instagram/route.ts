@@ -2,6 +2,7 @@ import { timingSafeEqual } from 'node:crypto'
 
 import { revalidateTag } from 'next/cache'
 
+import { purgeHostingerCdn } from '@/lib/hostinger-cdn'
 import { runInstagramSync } from '@/lib/instagram-sync'
 import { CACHE_TAGS } from '@/sanity/lib/fetch'
 
@@ -16,11 +17,17 @@ export async function GET(request: Request) {
   try {
     const result = await runInstagramSync()
 
-    if (result.changed) revalidateTag(CACHE_TAGS.instagram, 'max')
+    // `expire: 0` + limpeza do CDN da Hostinger: ver lib/hostinger-cdn.ts.
+    if (result.changed) revalidateTag(CACHE_TAGS.instagram, { expire: 0 })
     // Banners agendados entram e saem do ar em até 1 h, mesmo sem publicação nova.
-    if (result.status !== 'locked') revalidateTag(CACHE_TAGS.slides, 'max')
+    if (result.status !== 'locked') revalidateTag(CACHE_TAGS.slides, { expire: 0 })
 
-    return Response.json({ ok: true, ...result })
+    const cdn = result.status !== 'locked' ? await purgeHostingerCdn() : undefined
+    if (cdn && 'error' in cdn) {
+      console.error('[cron/instagram] falha ao limpar o CDN da Hostinger:', cdn.error)
+    }
+
+    return Response.json({ ok: true, ...result, cdn })
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error)
     // Status de erro para o `curl -f` do cron registrar a falha no log da Hostinger.
