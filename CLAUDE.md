@@ -21,6 +21,6 @@ Leia `docs/design-system/README.md` antes de criar ou alterar qualquer interface
   - `ouro-500` e `ouro-300` só sobre `azul-700`/`azul-900`, nunca como texto em fundo claro.
   - Texto dourado em fundo claro: só `ouro-700`.
   - Foco: anel `foco` em fundo claro; `ouro-300` em fundo azul.
-- Logo: `public/brasao-50-anos.webp` (fundo branco). Usar sobre `creme-50` ou `branco`, nunca recolorir nem usar abaixo de 40px de largura.
+- Logo: aplicar sempre SEM fundo (nada de caixa, círculo ou `bg-branco` atrás, nem no cabeçalho azul). Usar a versão transparente do brasão; `public/brasao-50-anos.webp` ainda tem fundo branco embutido e deve ser trocado por um PNG/SVG transparente. Nunca recolorir nem usar abaixo de 40px de largura.
 - Interface em português do Brasil, sem emoji. Ícones de traço (Lucide).
 - Design system original (com capa e previews): https://claude.ai/artifact/B4JKL2PxAzgH1duCoz3KtE

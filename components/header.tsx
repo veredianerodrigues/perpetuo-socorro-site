@@ -27,13 +27,21 @@ export function Header({ settings, fallbackTitle }: HeaderProps) {
 
   return (
     <header className="relative bg-azul-700 text-creme-50">
+      {/* Barra superior: nome da paróquia (título do Sanity), pequeno, com um filete discreto abaixo. */}
+      <div className="border-b border-azul-500">
+        <p className="tipo-sobretitulo mx-auto max-w-6xl px-espaco-3 py-espaco-2 text-creme-50 md:px-espaco-4">
+          {title}
+        </p>
+      </div>
+
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-espaco-3 px-espaco-3 py-espaco-2 md:px-espaco-4">
         <a
           href="#inicio"
-          className="flex min-h-11 items-center gap-espaco-3 rounded-raio-md focus-visible:outline-ouro-300"
+          aria-label={`${title}: voltar ao início`}
+          className="flex min-h-11 items-center rounded-raio-md focus-visible:outline-ouro-300"
         >
-          {/* O brasão tem fundo branco: vai sobre uma área clara, nunca direto no azul. */}
-          <span className="shrink-0 rounded-raio-md bg-branco p-espaco-1">
+          {/* Logo sem fundo: usar a versão transparente do brasão, sem caixa branca atrás. */}
+          <span className="shrink-0 rounded-raio-md p-espaco-1">
             <Image
               src={logoSrc}
               alt={logoAlt}
@@ -43,20 +51,18 @@ export function Header({ settings, fallbackTitle }: HeaderProps) {
               className="h-12.5 w-auto md:h-14"
             />
           </span>
-          <span className="tipo-titulo-3">
-            <span className="font-display">{title}</span>
-          </span>
         </a>
 
         {links.length > 0 && (
           <>
             <nav aria-label="Principal" className="hidden lg:block">
-              <ul className="flex items-center gap-espaco-4">
+              {/* Navegação em pílula (design system, Padrões). */}
+              <ul className="flex items-center gap-espaco-1 rounded-raio-arco bg-azul-900 p-espaco-1">
                 {links.map((link) => (
                   <li key={link.key}>
                     <a
                       href={link.url}
-                      className="tipo-botao inline-flex min-h-11 items-center decoration-ouro-500 decoration-2 underline-offset-8 hover:underline focus-visible:outline-ouro-300"
+                      className="tipo-botao inline-flex min-h-11 items-center rounded-raio-arco px-espaco-4 transition-colors hover:bg-ouro-500 hover:text-azul-900 focus-visible:outline-ouro-300 motion-reduce:transition-none"
                     >
                       {link.label}
                     </a>

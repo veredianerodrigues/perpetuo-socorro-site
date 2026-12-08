@@ -29,25 +29,12 @@ export function InstagramFeed({ posts, handle }: InstagramFeedProps) {
       aria-labelledby="instagram-titulo"
       className="mx-auto w-full max-w-6xl px-espaco-3 py-espaco-6 md:px-espaco-4"
     >
-      <div className="mb-espaco-4 flex flex-wrap items-end justify-between gap-espaco-3">
-        <div>
-          <p className="tipo-sobretitulo text-ouro-700">Instagram</p>
-          <h2 id="instagram-titulo" className="tipo-titulo-2 mt-espaco-1 text-azul-700">
-            Últimas publicações
-          </h2>
-        </div>
-        {profileUrl && (
-          <a
-            href={profileUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="tipo-botao inline-flex min-h-11 items-center gap-espaco-2 rounded-raio-md bg-azul-700 px-espaco-4 text-creme-50 hover:bg-azul-500"
-          >
-            Siga no Instagram
-            <ExternalLink aria-hidden="true" className="size-4" strokeWidth={2} />
-            <span className="sr-only">(abre em nova aba)</span>
-          </a>
-        )}
+      {/* Abertura de seção (design system, Padrões). */}
+      <div className="mb-espaco-5 flex flex-col items-center gap-espaco-2 text-center">
+        <p className="tipo-sobretitulo text-ouro-700">Instagram</p>
+        <h2 id="instagram-titulo" className="tipo-titulo-2 text-azul-700 md:tipo-titulo-1">
+          Últimas publicações
+        </h2>
       </div>
 
       <ul className="grid grid-cols-2 gap-espaco-2 md:grid-cols-3 md:gap-espaco-4 lg:grid-cols-4">
@@ -68,7 +55,7 @@ export function InstagramFeed({ posts, handle }: InstagramFeedProps) {
                 href={post.permalink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-full flex-col overflow-hidden rounded-raio-md bg-branco shadow-cartao"
+                className="group flex h-full flex-col overflow-hidden rounded-raio-lg bg-branco shadow-cartao"
               >
                 <div className="relative aspect-square overflow-hidden bg-azul-100">
                   <Image
@@ -103,6 +90,21 @@ export function InstagramFeed({ posts, handle }: InstagramFeedProps) {
           )
         })}
       </ul>
+
+      {profileUrl && (
+        <div className="mt-espaco-5 flex justify-center">
+          <a
+            href={profileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="tipo-botao inline-flex min-h-11 items-center gap-espaco-2 rounded-raio-arco border border-azul-700 px-espaco-4 text-azul-700 transition-colors hover:bg-azul-700 hover:text-creme-50 motion-reduce:transition-none"
+          >
+            Ver no Instagram{handle ? ` @${handle}` : ''}
+            <ExternalLink aria-hidden="true" className="size-4" strokeWidth={2} />
+            <span className="sr-only">(abre em nova aba)</span>
+          </a>
+        </div>
+      )}
     </section>
   )
 }

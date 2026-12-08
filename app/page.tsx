@@ -4,11 +4,15 @@ import { Header } from '@/components/header'
 import { BANNER_HEIGHT, BANNER_WIDTH } from '@/components/banner-size'
 import { HeroSlider, type HeroSlide } from '@/components/hero-slider'
 import { InstagramFeed } from '@/components/instagram-feed'
+import { PageIntro } from '@/components/page-intro'
 import { SiteFooter } from '@/components/site-footer'
 import { getActiveSlides, getInstagramPosts, getSettings } from '@/sanity/lib/fetch'
 import { urlFor } from '@/sanity/lib/image'
 
 const FALLBACK_TITLE = 'Paróquia Nossa Senhora do Perpétuo Socorro'
+// Sobretítulo da abertura: a arquidiocese, com link para o site oficial.
+const INTRO_EYEBROW = 'Arquidiocese de Cascavel'
+const INTRO_EYEBROW_URL = 'https://arquicascavel.org.br/'
 const FALLBACK_DESCRIPTION =
   'Paróquia Nossa Senhora do Perpétuo Socorro, Cascavel (PR). Horários, avisos e novidades.'
 
@@ -71,7 +75,12 @@ export default async function Home() {
     <>
       <Header settings={settings} fallbackTitle={FALLBACK_TITLE} />
       <main id="inicio" className="flex-1">
-        <h1 className="sr-only">{title}</h1>
+        <PageIntro
+          title={title}
+          eyebrow={INTRO_EYEBROW}
+          eyebrowUrl={INTRO_EYEBROW_URL}
+          description={settings?.description || null}
+        />
         <HeroSlider slides={heroSlides} />
         <InstagramFeed posts={posts} handle={handle} />
       </main>

@@ -28,7 +28,7 @@ export function MobileMenu({ links }: { links: HeaderLink[] }) {
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex size-11 items-center justify-center rounded-raio-md focus-visible:outline-ouro-300"
+        className="inline-flex size-11 items-center justify-center rounded-raio-arco bg-azul-900 focus-visible:outline-ouro-300"
       >
         <Icon aria-hidden="true" className="size-6" strokeWidth={1.75} />
         <span className="sr-only">{open ? 'Fechar menu' : 'Abrir menu'}</span>
@@ -46,7 +46,7 @@ export function MobileMenu({ links }: { links: HeaderLink[] }) {
               <a
                 href={link.url}
                 onClick={() => setOpen(false)}
-                className="tipo-botao flex min-h-11 items-center rounded-raio-md px-espaco-2 decoration-ouro-500 decoration-2 underline-offset-8 hover:underline focus-visible:outline-ouro-300"
+                className="tipo-botao flex min-h-11 items-center rounded-raio-arco px-espaco-3 hover:bg-ouro-500 hover:text-azul-900 focus-visible:outline-ouro-300"
               >
                 {link.label}
               </a>

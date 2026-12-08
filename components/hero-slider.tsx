@@ -75,7 +75,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
       className="mx-auto w-full max-w-6xl px-espaco-3 pt-espaco-4 md:px-espaco-4 md:pt-espaco-5"
     >
       <div className="relative">
-        <div ref={emblaRef} className="overflow-hidden rounded-raio-lg">
+        <div ref={emblaRef} className="overflow-hidden rounded-raio-xl">
           <div className="flex touch-pan-y">
             {slides.map((slide, index) => {
               const image = (

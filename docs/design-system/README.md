@@ -45,7 +45,7 @@ Fica de fora, mesmo sendo tendência: vidro fosco, degradês de névoa e transpa
 
 ## Aplicação na single page
 
-- **Cabeçalho:** fundo `azul-700`, logo à esquerda (altura 56px no desktop, 44px no mobile), nome em `--font-display` cor `creme-50`, links na navegação em pílula (acima). No mobile, a pílula vira um menu aberto por um botão em pílula.
+- **Cabeçalho:** fundo `azul-700`, em duas faixas. No topo, uma barra fina com o nome da paróquia em `sobretitulo` cor `creme-50`, separada por um filete de 1px `azul-500`. Abaixo, só a logo à esquerda, sem fundo (altura 56px no desktop, 44px no mobile), e os links na navegação em pílula (acima); o nome não se repete ao lado da logo. No mobile, a pílula vira um menu aberto por um botão em pílula.
 - **Abertura:** título `hero` (mobile: `display`) e uma linha de apoio, acima do slider, sobre `creme-50`.
 - **Slider:** banners com `raio-xl`, proporção fixa; setas em círculo `azul-700` com ícone `creme-50`; indicadores em pílula (`raio-arco`), o ativo em `ouro-500` sobre fundo escuro ou `azul-700` sobre fundo claro.
 - **Feed do Instagram:** abertura de seção (sobretítulo INSTAGRAM, título `titulo-1`); grid de 2/3/4 colunas com gap `espaco-2`/`espaco-4`, cartões `branco` com `raio-lg` e `sombra-cartao`; ícone de vídeo/carrossel em `branco` sobre um círculo `azul-900` a 70%; botão secundário "Ver no Instagram" no fim.
@@ -57,4 +57,4 @@ Fica de fora, mesmo sendo tendência: vidro fosco, degradês de névoa e transpa
 
 ## Logo
 
-O brasão do Jubileu de Ouro está em **Logos**. Use-o sobre `creme-50` ou `branco`; sobre azul, só com uma área clara ao redor. Não recolorir, não recortar e não usar abaixo de 40px de largura (o texto deixa de ser legível; nesse caso, use só o nome em `--font-display`).
+O brasão do Jubileu de Ouro está em **Logos**. Aplique-o sempre **sem fundo**: nada de caixa, círculo ou moldura branca atrás, nem sobre o azul do cabeçalho. Use a versão com fundo transparente (PNG ou SVG). Não recolorir, não recortar e não usar abaixo de 40px de largura (o texto deixa de ser legível; nesse caso, use só o nome em `--font-display`).
