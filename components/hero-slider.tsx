@@ -6,9 +6,7 @@ import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import Image from 'next/image'
 import { useCallback, useEffect, useState } from 'react'
 
-// Proporção fixa dos banners. A equipe deve criar as artes em 2400 × 1000 px.
-export const BANNER_WIDTH = 2400
-export const BANNER_HEIGHT = 1000
+import { BANNER_HEIGHT, BANNER_WIDTH } from './banner-size'
 
 const AUTOPLAY_DELAY_MS = 6000
 

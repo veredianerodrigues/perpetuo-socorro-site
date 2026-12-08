@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 
 import { Header } from '@/components/header'
-import { BANNER_HEIGHT, BANNER_WIDTH, HeroSlider, type HeroSlide } from '@/components/hero-slider'
+import { BANNER_HEIGHT, BANNER_WIDTH } from '@/components/banner-size'
+import { HeroSlider, type HeroSlide } from '@/components/hero-slider'
 import { InstagramFeed } from '@/components/instagram-feed'
 import { SiteFooter } from '@/components/site-footer'
 import { getActiveSlides, getInstagramPosts, getSettings } from '@/sanity/lib/fetch'
