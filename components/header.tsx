@@ -16,6 +16,7 @@ type HeaderProps = {
 
 export function Header({ settings, fallbackTitle }: HeaderProps) {
   const title = settings?.title || fallbackTitle
+  const address = settings?.address?.trim() || null
   const links: HeaderLink[] = (settings?.links ?? []).flatMap((link) =>
     link.label && link.url ? [{ key: link._key, label: link.label, url: link.url }] : [],
   )
@@ -27,12 +28,14 @@ export function Header({ settings, fallbackTitle }: HeaderProps) {
 
   return (
     <header className="relative bg-azul-700 text-creme-50">
-      {/* Barra superior: nome da paróquia (título do Sanity), pequeno, com um filete discreto abaixo. */}
-      <div className="border-b border-azul-500">
-        <p className="tipo-sobretitulo mx-auto max-w-6xl px-espaco-3 py-espaco-2 text-creme-50 md:px-espaco-4">
-          {title}
-        </p>
-      </div>
+      {/* Barra superior: endereço (campo Endereço do Sanity), pequeno, com um filete discreto abaixo. */}
+      {address && (
+        <div className="border-b border-azul-500">
+          <p className="tipo-sobretitulo mx-auto max-w-6xl px-espaco-3 py-espaco-2 text-creme-50 md:px-espaco-4">
+            {address}
+          </p>
+        </div>
+      )}
 
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-espaco-3 px-espaco-3 py-espaco-2 md:px-espaco-4">
         <a

@@ -3,6 +3,7 @@ import { defineQuery } from 'next-sanity'
 export const SETTINGS_QUERY = defineQuery(`
   *[_id == "siteSettings"][0]{
     title,
+    address,
     description,
     logo{ asset, alt },
     links[]{ _key, label, url },

@@ -12,12 +12,19 @@ export const siteSettings = defineType({
       name: 'title',
       title: 'Nome da paróquia',
       type: 'string',
+      description: 'Aparece como título principal da página. Ex.: Paróquia Nossa Senhora do Perpétuo Socorro',
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'address',
+      title: 'Endereço',
+      type: 'string',
+      description: 'Aparece na barra fina no topo do site. Ex.: Rua Pio XII, 1161 – Bairro Neva, Cascavel – PR',
     }),
     defineField({
       name: 'logo',
       type: 'image',
-      description: 'Use o brasão em fundo branco. Ele aparece no cabeçalho.',
+      description: 'Use o brasão com fundo transparente (PNG). Ele aparece no cabeçalho, sem fundo.',
       fields: [
         defineField({
           name: 'alt',
@@ -33,7 +40,7 @@ export const siteSettings = defineType({
       title: 'Descrição',
       type: 'text',
       rows: 3,
-      description: 'Aparece no Google e quando o link do site é compartilhado.',
+      description: 'Aparece só no Google e quando o link do site é compartilhado (não aparece na página).',
       validation: (rule) =>
         rule.max(160).warning('Até 160 caracteres para não ser cortada no Google.'),
     }),

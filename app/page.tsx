@@ -79,7 +79,6 @@ export default async function Home() {
           title={title}
           eyebrow={INTRO_EYEBROW}
           eyebrowUrl={INTRO_EYEBROW_URL}
-          description={settings?.description || null}
         />
         <HeroSlider slides={heroSlides} />
         <InstagramFeed posts={posts} handle={handle} />

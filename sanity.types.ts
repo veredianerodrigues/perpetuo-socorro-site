@@ -109,6 +109,7 @@ export type SiteSettings = {
   _updatedAt: string;
   _rev: string;
   title: string;
+  address?: string;
   logo?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -295,6 +296,7 @@ export type AllSanitySchemaTypes =
 export type SETTINGS_QUERY_RESULT =
   | {
       title: null;
+      address: null;
       description: null;
       logo: null;
       links: null;
@@ -302,6 +304,7 @@ export type SETTINGS_QUERY_RESULT =
     }
   | {
       title: string | null;
+      address: null;
       description: string | null;
       logo: null;
       links: null;
@@ -309,6 +312,7 @@ export type SETTINGS_QUERY_RESULT =
     }
   | {
       title: string;
+      address: string | null;
       description: string | null;
       logo: {
         asset: SanityImageAssetReference | null;
@@ -356,7 +360,7 @@ export type INSTAGRAM_POSTS_QUERY_RESULT = Array<{
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '\n  *[_id == "siteSettings"][0]{\n    title,\n    description,\n    logo{ asset, alt },\n    links[]{ _key, label, url },\n    instagramHandle\n  }\n': SETTINGS_QUERY_RESULT;
+    '\n  *[_id == "siteSettings"][0]{\n    title,\n    address,\n    description,\n    logo{ asset, alt },\n    links[]{ _key, label, url },\n    instagramHandle\n  }\n': SETTINGS_QUERY_RESULT;
     '\n  *[_id == "banners"][0].slides[\n    active != false\n    && defined(image.asset)\n    && (!defined(startDate) || startDate <= now())\n    && (!defined(endDate) || endDate > now())\n  ]{\n    _key,\n    alt,\n    link,\n    image{\n      asset,\n      crop,\n      hotspot,\n      "lqip": asset->metadata.lqip\n    }\n  }\n': ACTIVE_SLIDES_QUERY_RESULT;
     '\n  *[_type == "instagramPost" && defined(image.asset)] | order(timestamp desc)[0...12]{\n    _id,\n    caption,\n    mediaType,\n    permalink,\n    timestamp,\n    image{\n      asset,\n      "lqip": asset->metadata.lqip\n    }\n  }\n': INSTAGRAM_POSTS_QUERY_RESULT;
   }
