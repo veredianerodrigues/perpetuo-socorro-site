@@ -36,12 +36,20 @@
   --radius-raio-sm: var(--raio-sm);
   --radius-raio-md: var(--raio-md);
   --radius-raio-lg: var(--raio-lg);
+  --radius-raio-xl: var(--raio-xl);
   --radius-raio-arco: var(--raio-arco);
 
   --shadow-cartao: var(--sombra-cartao);
 }
 
 /* Estilos de texto do design system: class="tipo-titulo-1", "tipo-sobretitulo"… */
+@utility tipo-hero {
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 68px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
 @utility tipo-display {
   font-family: var(--font-display);
   font-size: 48px;

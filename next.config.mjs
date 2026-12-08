@@ -16,6 +16,13 @@ const nextConfig = {
     // Cada tamanho sai do Sanity uma vez e fica 30 dias em cache na Hostinger.
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
+  // `next dev` usa Turbopack (local, com SWC nativo); o build na Hostinger usa webpack
+  // (`next build --webpack`) por causa do glibc antigo. A config abaixo existe só para o
+  // webpack; declarar `turbopack` evita o erro de "webpack config sem turbopack config"
+  // e fixa a raiz do projeto (há um package-lock.json perdido em C:\Users\supero).
+  turbopack: {
+    root: import.meta.dirname,
+  },
   webpack(config) {
     // O Sanity Studio lê `React.captureOwnerStack`, que o React só exporta em
     // desenvolvimento (o Sanity checa se existe antes de usar). O Next faz o webpack

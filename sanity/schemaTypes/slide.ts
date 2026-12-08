@@ -19,7 +19,7 @@ export const slide = defineType({
       title: 'Imagem',
       type: 'image',
       description:
-        'PNG ou JPG de até 15 MB, de preferência com 2400 × 1000 px. A imagem é convertida para WebP antes de subir.',
+        'PNG ou JPG de até 15 MB, na proporção 4:3, de preferência com 1600 × 1200 px. A imagem é convertida para WebP antes de subir.',
       // Sem `accept`: o arquivo que sobe já é WebP e seria recusado por um accept de PNG/JPG.
       options: { hotspot: true },
       validation: (rule) => [

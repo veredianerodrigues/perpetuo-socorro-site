@@ -13,9 +13,9 @@ Leia `docs/design-system/README.md` antes de criar ou alterar qualquer interface
 - Utilitários disponíveis (definidos em `app/globals.css`):
   - Cores: `bg-azul-700`, `text-ouro-700`, `border-borda`, `bg-creme-50`, `text-texto-suave`… (aliases `primaria`, `destaque`, `foco`)
   - Espaço: `p-espaco-3`, `gap-espaco-4`, `py-espaco-6`…
-  - Raio: `rounded-raio-md`, `rounded-raio-lg`, `rounded-raio-arco`
+  - Raio: `rounded-raio-md`, `rounded-raio-lg`, `rounded-raio-xl`, `rounded-raio-arco`
   - Sombra: `shadow-cartao`
-  - Texto: `tipo-display`, `tipo-titulo-1`, `tipo-titulo-2`, `tipo-titulo-3`, `tipo-corpo`, `tipo-pequeno`, `tipo-sobretitulo`, `tipo-botao`
+  - Texto: `tipo-hero`, `tipo-display`, `tipo-titulo-1`, `tipo-titulo-2`, `tipo-titulo-3`, `tipo-corpo`, `tipo-pequeno`, `tipo-sobretitulo`, `tipo-botao`
   - Fontes: `font-display` (Cinzel, só títulos) e `font-sans` (Source Sans 3)
 - Regras de contraste que não podem ser quebradas:
   - `ouro-500` e `ouro-300` só sobre `azul-700`/`azul-900`, nunca como texto em fundo claro.
